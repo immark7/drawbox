@@ -46,6 +46,7 @@ async function ask(page: Page, { prompt, refs }: Request) {
   }
   await page.locator(at.box).fill(prompt)
   await page.locator(at.send).click()
+  await page.locator(at.answer).first().waitFor() // Now and then Gemini does not take a prompt; then nothing comes.
 }
 
 /** Waits for the answer to hold a picture. An answer that ends in words is Gemini saying no, and why. */
