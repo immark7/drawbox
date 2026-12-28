@@ -1,0 +1,21 @@
+{
+  "name": "drawbox",
+  "version": "0.1.0",
+  "description": "Draw a picture from the command line through the Gemini web page, with your own sign-in and reference pictures",
+  "license": "MIT",
+  "author": "Thanh Phan",
+  "homepage": "https://github.com/immark7/drawbox",
+  "repository": { "type": "git", "url": "git+https://github.com/immark7/drawbox.git" },
+  "keywords": ["gemini", "image-generation", "playwright", "agents", "cli"],
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "bin": { "drawbox": "dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "check": "tsc",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "prepack": "npm run build"
+  },
+  "dependencies": { "playwright-core": "1.66.1" },
+  "devDependencies": { "@types/node": "^26.6.12", "typescript": "^7.1.2" }
+}
