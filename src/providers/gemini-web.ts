@@ -40,6 +40,9 @@ async function ask(page: Page, { prompt, refs }: Request) {
   await page.goto(HOME)
   await page.locator(`${at.signedIn}, ${at.signedOut}`).first().waitFor({ state: 'attached' })
   if (!(await page.locator(at.signedIn).count())) throw new Failure('login', 'Not signed in. Run "drawbox login" and sign in in the window it opens.')
+  // Without its picture tool on, Gemini guesses what is wanted, and may think for long or answer in words.
+  await page.locator('button').filter({ hasText: /^\s*plus\s*$/ }).click()
+  await page.locator('[role=menuitemcheckbox]').filter({ hasText: 'image_create' }).click()
   if (refs.length) {
     await page.locator(at.file).first().setInputFiles(refs)
     await page.locator(at.attached).nth(refs.length - 1).waitFor()
